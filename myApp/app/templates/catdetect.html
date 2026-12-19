@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cat Detector Tester</title>
+  <link rel="stylesheet", href="{{  url_for('static', path='/css/catdetect_style.css')  }}">
+</head>
+<body>
+  <a href="/">Go back</a>
+  <h2>🐱 Cat Detector Tester</h2>
+
+  <form id="predict-form">
+    <div class="field">
+      <label for="furry">Furry</label>
+      <select id="furry" name="furry">
+        <option value="yes">yes</option>
+        <option value="no">no</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="n_legs">N Legs</label>
+      <input type="number" id="n_legs" name="n_legs" value="4" min="0" max="100" required />
+    </div>
+
+    <div class="field">
+      <label for="can_meowing">Can Meowing</label>
+      <select id="can_meowing" name="can_meowing">
+        <option value="yes">yes</option>
+        <option value="no">no</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="has_claws">Has Claws</label>
+      <select id="has_claws" name="has_claws">
+        <option value="yes">yes</option>
+        <option value="no">no</option>
+      </select>
+    </div>
+
+    <button type="submit">Cat Check</button>
+  </form>
+
+  <div id="result">Prediction Result Show Here.</div>
+
+  <script src="{{ url_for('static', path='/js/detect_script.js')  }}"></script>
+</body>
+</html>
