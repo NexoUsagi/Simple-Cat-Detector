@@ -1,7 +1,28 @@
 import logging
 from logging.handlers import RotatingFileHandler
+import contextvars
 
 from app.core.config import APP_LOGGING_CENTER_PATH
+
+request_id_ctx = contextvars.ContextVar(
+        "request_id", default="no-id"
+    )
+
+client_ip_ctx = contextvars.ContextVar(
+    "client_ip", default="unknown"
+)
+
+class ReqIDFilter(logging.Filter):
+    def filter(self, record: logging.LogRecord):
+        record.request_id = request_id_ctx.get()
+
+        return True
+    
+class ClientIPFilter(logging.Filter):
+    def filter(self, record: logging.LogRecord):
+        record.client_ip = client_ip_ctx.get()
+
+        return True
 
 def run_basic_conf():
     root = logging.getLogger()
@@ -20,6 +41,9 @@ def run_basic_conf():
 
     console.setFormatter(short_fmt)
     file.setFormatter(long_fmt)
+
+    file.addFilter(ReqIDFilter())
+    file.addFilter(ClientIPFilter())
 
     root.addHandler(console)
     root.addHandler(file)

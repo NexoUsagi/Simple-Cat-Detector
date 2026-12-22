@@ -9,8 +9,6 @@ def predict(payload: animal.AnimalFeatures, model: BaseEstimator):
     anomalies: list[str] = []
     if payload.n_legs > 12:
         anomalies.append("extreme_legs_quantity")
-    if payload.can_meowing == "yes" and payload.furry == "no":
-        anomalies.append("meowing_without_fut")
 
     if anomalies:
         raise InputInspectionError(payload.model_dump(), anomalies)

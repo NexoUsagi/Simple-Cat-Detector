@@ -27,8 +27,7 @@ class RateLimiter:
 
         if len(q) >= self.rate_max:
             logger.warning(
-                "Rate limit exceeded", 
-                extra={"request_id": request_id, "client_ip": client_ip}
+                "Rate limit exceeded"
             )
 
             raise RateLimitExceededError(q[0] + self.win_sec - now)
