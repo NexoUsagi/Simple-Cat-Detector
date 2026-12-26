@@ -1,9 +1,4 @@
-from fastapi import Depends
+from app.dependencies.database import user_accounts
 
-from app.dependencies.database import get_db
-
-def get_user(db: str=Depends(get_db)):
-    return {
-        "nickname": "user",
-        "database": db
-    }
+def get_public_biodatas():
+    return user_accounts.get_public_bio()

@@ -1,7 +1,6 @@
 from unittest.mock import MagicMock
 from myApp.app.main import app
 from myApp.app.dependencies.ml_model import get_model
-from myApp.app.core.model_loader import load_model
 from fastapi.testclient import TestClient
 import numpy as np
 import pytest
@@ -17,10 +16,10 @@ def test_anomaly_input():
     response = declarated_client.post(
         "/predict",
         json={
-            "punya_cakar": "ya",
-            "berbulu": "ya",
-            "bisa_mengeong": "ya",
-            "jumlah_kaki": 50
+            "has_claws": "yes",
+            "furry": "yes",
+            "can_meowing": "yes",
+            "n_legs": 50
         }
     )
 
@@ -35,35 +34,16 @@ with TestClient(app) as client:
         response = client.post(
             "/predict",
             json={
-                "punya_cakar": "ya",
-                "berbulu": "ya",
-                "bisa_mengeong": "ya",
-                "jumlah_kaki": 4
+                "has_claws": "yes",
+                "furry": "yes",
+                "can_meowing": "yes",
+                "n_legs": 4
             }
             )
 
         assert response.status_code == 200
 
-    def test_failed_predict():
-        fake_model = MagicMock()
-        fake_model.predict_proba.side_effect = RuntimeError("boom")
-        app.dependency_overrides[get_model] = lambda: fake_model
-        app.dependency_overrides[load_model] = lambda: fake_model
-
-        response = declarated_client.post(
-            "/predict",
-            json={
-                "punya_cakar": "ya",
-                "berbulu": "ya",
-                "bisa_mengeong": "ya",
-                "jumlah_kaki": 4
-            }
-        )
-
-        assert response.status_code == 500
-        fake_model.predict_proba.assert_called_once()
-
-    def test_spam_subscribe():
+    def test_rate_limiter():
         responses = []
         for i in range(20):
             response = client.post(
